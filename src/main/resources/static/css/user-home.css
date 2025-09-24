@@ -1,0 +1,136 @@
+/* user-home.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-top: 40px;
+    color: #34495e;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Table header row styling */
+thead tr {
+    background-color: #2c3e50; /* dark navy */
+    color: white;
+    font-weight: 700;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #000; /* black font for all cells */
+}
+
+tbody tr:hover {
+    background-color: #f1f8ff;
+}
+
+button {
+    padding: 6px 14px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"] {
+    background-color: #27ae60;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background-color: #219150;
+}
+
+button.cancel-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+button.cancel-btn:hover {
+    background-color: #c0392b;
+}
+
+a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 15px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+td.actions {
+    white-space: nowrap;
+    width: 180px;
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tbody tr {
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        background: white;
+        padding: 10px;
+    }
+
+    tbody td {
+        padding-left: 50%;
+        position: relative;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #eee;
+        color: #000;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: 700;
+        text-align: left;
+        color: #555;
+    }
+
+    td.actions {
+        text-align: center;
+        padding-left: 15px;
+    }
+}

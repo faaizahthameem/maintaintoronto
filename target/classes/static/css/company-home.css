@@ -1,0 +1,119 @@
+/* company-home.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 30px auto;
+    max-width: 900px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #34495e;
+    border-bottom: 3px solid #2980b9;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Header row background changed to light gray with black text */
+thead {
+    background-color: #f2f2f2;
+    color: black;
+}
+
+/* Make header cells bold for clarity */
+thead th {
+    font-weight: 700;
+}
+
+th, td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+/* Make all table rows' text color black */
+tbody tr {
+    color: black;
+}
+
+tbody tr:hover {
+    background-color: #e8f0fe;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #2980b9;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 700px) {
+    body {
+        margin: 15px;
+        max-width: 100%;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tbody tr {
+        margin-bottom: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        color: black;
+    }
+
+    tbody td {
+        padding-left: 50%;
+        text-align: right;
+        position: relative;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: 700;
+        text-align: left;
+        color: #555;
+    }
+
+    tbody td:last-child {
+        border-bottom: none;
+    }
+}
