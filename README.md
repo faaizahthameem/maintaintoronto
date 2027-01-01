@@ -31,7 +31,7 @@ This is a work in progress.
 3. Start the app:
 
    ~~~bash
-   sh mvnw spring-boot:run
+   mvn spring-boot:run
    ~~~
 
 4. Open http://localhost:8082
