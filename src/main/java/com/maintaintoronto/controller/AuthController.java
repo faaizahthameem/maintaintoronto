@@ -1,6 +1,7 @@
 package com.maintaintoronto.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +24,9 @@ public class AuthController {
 	    @Autowired
 	    private CompanyRepository companyRepo;
 
+	    @Autowired
+	    private PasswordEncoder passwordEncoder;
+
 	    // Show login / index page
 	    @GetMapping("/")
 	    public String showLoginPage() {
@@ -34,7 +38,7 @@ public class AuthController {
 	    public String login(@RequestParam String email, @RequestParam String password, HttpSession session, Model model) {
 	        // Try user login
 	        User user = userRepo.findById(email).orElse(null);
-	        if (user != null && user.getPassword().equals(password)) {
+	        if (user != null && passwordEncoder.matches(password, user.getPassword())) {
 	            session.setAttribute("loggedUser", user);
 	            session.setAttribute("role", user.isAdmin() ? "admin" : "user");
 	            if (user.isAdmin()) {
@@ -46,7 +50,7 @@ public class AuthController {
 
 	        // Try company login
 	        Company company = companyRepo.findById(email).orElse(null);
-	        if (company != null && company.getPassword().equals(password)) {
+	        if (company != null && passwordEncoder.matches(password, company.getPassword())) {
 	            session.setAttribute("loggedCompany", company);
 	            session.setAttribute("role", "company");
 	            return "redirect:/company/home";
@@ -71,6 +75,7 @@ public class AuthController {
 	            return "register-user";
 	        }
 	        user.setAdmin(false);
+	        user.setPassword(passwordEncoder.encode(user.getPassword()));
 	        userRepo.save(user);
 	        return "redirect:/";
 	    }
@@ -89,6 +94,7 @@ public class AuthController {
 	            model.addAttribute("error", "Company email already exists");
 	            return "register-company";
 	        }
+	        company.setPassword(passwordEncoder.encode(company.getPassword()));
 	        companyRepo.save(company);
 	        return "redirect:/";
 	    }
