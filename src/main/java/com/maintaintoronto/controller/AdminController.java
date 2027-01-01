@@ -15,7 +15,10 @@ public class AdminController {
     private AdminService adminService;
 
     @GetMapping("/admin/dashboard")
-    public String showAdminDashboard(Model model) {
+    public String showAdminDashboard(Model model, HttpSession session) {
+        if (!"admin".equals(session.getAttribute("role"))) {
+            return "redirect:/";
+        }
 
         // 1. Company Ratings & Closed Request Counts
         var companyRatings = adminService.getCompanyRatingsWithClosedRequestCounts();
